@@ -1,0 +1,6 @@
+# 原 Repo requirements.txt / PyTorch / AnomalyVFM 模型依賴須依原環境另行安裝。
+numpy>=1.24
+PyYAML>=6
+Pillow>=9.2
+matplotlib>=3.6
+# 單元測試：pip install pytest

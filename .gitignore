@@ -1,0 +1,25 @@
+# No proprietary/customer images, model weights, training/testing data or derived features in GitHub.
+.cache/
+outputs/
+results/
+data/
+datasets/
+*.npy
+*.npz
+*.pth
+*.pt
+*.pkl
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.zip
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+.venv/
+venv/
+*.log
+.DS_Store

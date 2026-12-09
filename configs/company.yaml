@@ -1,0 +1,39 @@
+# 新 Repo 的專用設定：不會修改原本 JDP-Image-Selection 的 company.yaml。
+# 以下所有「相對路徑」都以【新 Repo 根目錄】為基準，除 paths.original_config 外。
+
+paths:
+  original_repo: ../JDP-Image-Selection  # 原 Repo 的位置；建議與新 Repo 同一層。可改為絕對路徑。
+  original_config: image_selection/configs/company.yaml  # 以【原 Repo 根目錄】為基準；只讀取，不修改。
+
+dataset:
+  parts: all            # all：分析全部 Part；[TMNV38]：單 Part；[TMNV38, TMQI83]：多 Part。
+  train_root: null      # null：沿用原 company.yaml；更換來源時填新路徑（絕對或相對新 Repo）。
+  candidate_root: null  # null：沿用原 company.yaml；更換候選池時才填新路徑。
+  train_rel: null       # null：沿用原 Config 的 train/good；修改根目錄下的子資料夾時才覆寫。
+  candidate_rel: null   # null：沿用原 Config 的 .；若資料位於 candidates/good，可改成該值。
+  recursive: null       # null：沿用原 Config；true/false：是否讀取候選資料夾的子資料夾。
+
+analysis:
+  k: 5                  # 每個 Part 的 Top-K 張數；例如 Candidate 20 張、k=5，選出 5 張。
+  curve_extra: 3        # 額外追蹤 K+3 張；k=5 時畫 Q95 排名前 8 張的曲線。
+  reference_quantile: 0.95  # 曲線挑選圖片的排名基準 Q95；即使掃描清單沒 Q95，仍用 Q95 定義前 K+3。
+
+quantile:
+  mode: range           # range：start/end/step；list：手動指定 values。
+  start: 0.90           # range 模式起點 Q90。也接受 90 或 'Q90'。
+  end: 0.99             # range 模式終點 Q99，包含終點（落在 step 網格時）。
+  step: 0.01            # range 模式間距 1%；0.005=0.5%；0.001=0.1%。
+  values: [0.90, 0.95, 0.99]  # list 模式指定的 Quantile；range 模式忽略。
+
+cache:
+  feature_dir: ./.cache/features  # 新 Repo 的獨立 DINO 特徵快取；不共用原 Repo Cache。
+
+visualization:
+  histogram_quantiles: [0.90, 0.95, 0.99]  # Histogram 標示的門檻，獨立於掃描清單。
+  histogram_bins: 60                      # Histogram 的直方柱數；分布長尾時可調整。
+  histogram_yscale: linear                # linear：一般圖；log：Training Error 分布很偏斜時使用。
+  mask_alpha: 0.55                       # Mask 紅色覆蓋透明度，越大越明顯；範圍 (0,1]。
+
+output:
+  parent_dir: ./outputs           # 新 Repo 的輸出上層資料夾；可以改絕對路徑。
+  folder_name: Quantile-Test-01   # 自行命名，例如 Quantile-Q90-Q99-K5；每次 Run 會再生成獨立 ID。
